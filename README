@@ -1,3 +1,11 @@
+* Installation and compatibility
+
+  See INSTALL for Debian 13 build instructions, including how to build
+  libgaminggear from source and set up device access through udev.
+
+  The configuration tools require X11 or XWayland. Automatic profile
+  switching uses X11 and cannot detect native Wayland windows.
+
 * Contents
 
   This archive contains
