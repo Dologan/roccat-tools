@@ -24,7 +24,7 @@ ADD_DEPENDENCIES(libroccatryosmkfx
   ryosmkfx_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatryosmkfx
+TARGET_LINK_LIBRARIES(libroccatryosmkfx PRIVATE
   libroccatryosmk
   libroccat
   libroccathelper
@@ -32,8 +32,6 @@ TARGET_LINK_LIBRARIES(libroccatryosmkfx
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatryosmkfx LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatryosmkfx
   PROPERTIES

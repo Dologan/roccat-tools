@@ -27,10 +27,6 @@ int main(int argc, char **argv) {
 	roccat_secure();
 	roccat_textdomain();
 
-#if !(GLIB_CHECK_VERSION(2, 32, 0))
-	g_thread_init(NULL);
-#endif
-
 #if !(GLIB_CHECK_VERSION(2, 36, 0))
 	g_type_init();
 #endif

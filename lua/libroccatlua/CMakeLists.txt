@@ -14,14 +14,12 @@ ADD_DEPENDENCIES(libroccatlua
   lua_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatlua
+TARGET_LINK_LIBRARIES(libroccatlua PRIVATE
   libroccat
   libroccathelper
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatlua LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatlua
   PROPERTIES

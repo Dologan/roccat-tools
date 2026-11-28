@@ -23,15 +23,13 @@ ADD_DEPENDENCIES(libroccatnyth
   nyth_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatnyth
+TARGET_LINK_LIBRARIES(libroccatnyth PRIVATE
   libroccat
   libroccathelper
   ${DBUS-GLIB_LIBRARIES}
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatnyth LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatnyth
   PROPERTIES

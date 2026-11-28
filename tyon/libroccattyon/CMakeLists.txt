@@ -26,7 +26,7 @@ ADD_DEPENDENCIES(libroccattyon
   tyon_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccattyon
+TARGET_LINK_LIBRARIES(libroccattyon PRIVATE
   libroccat
   libroccathelper
   ${DBUS-GLIB_LIBRARIES}
@@ -34,8 +34,6 @@ TARGET_LINK_LIBRARIES(libroccattyon
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccattyon LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccattyon
   PROPERTIES

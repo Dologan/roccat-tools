@@ -18,7 +18,7 @@ ADD_DEPENDENCIES(libroccatkone
   kone_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatkone
+TARGET_LINK_LIBRARIES(libroccatkone PRIVATE
   libroccat
   libroccathelper
   ${DBUS-GLIB_LIBRARIES}
@@ -26,8 +26,6 @@ TARGET_LINK_LIBRARIES(libroccatkone
   ${GUDEV_LIBRARIES}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkone LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkone
   PROPERTIES

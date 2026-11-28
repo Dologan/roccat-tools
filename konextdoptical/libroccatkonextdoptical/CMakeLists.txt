@@ -13,7 +13,7 @@ ADD_DEPENDENCIES(libroccatkonextdoptical
   konextdoptical_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonextdoptical
+TARGET_LINK_LIBRARIES(libroccatkonextdoptical PRIVATE
   libroccat
   libroccatkonextd
   libroccatkoneplus
@@ -23,8 +23,6 @@ TARGET_LINK_LIBRARIES(libroccatkonextdoptical
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonextdoptical LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonextdoptical
   PROPERTIES

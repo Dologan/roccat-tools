@@ -2,10 +2,11 @@ ADD_CUSTOM_COMMAND(
   OUTPUT
     ${CMAKE_CURRENT_BINARY_DIR}/g_cclosure_roccat_marshaller.h
     ${CMAKE_CURRENT_BINARY_DIR}/g_cclosure_roccat_marshaller.c
-  COMMAND glib-genmarshal --header --prefix=g_cclosure_roccat_marshal ${CMAKE_CURRENT_SOURCE_DIR}/g_roccat_marshaller >${CMAKE_CURRENT_BINARY_DIR}/g_cclosure_roccat_marshaller.h
-  COMMAND glib-genmarshal --body --prefix=g_cclosure_roccat_marshal ${CMAKE_CURRENT_SOURCE_DIR}/g_roccat_marshaller >${CMAKE_CURRENT_BINARY_DIR}/g_cclosure_roccat_marshaller.c
+  COMMAND "${GLIB_GENMARSHAL}" --header --prefix=g_cclosure_roccat_marshal --output=${CMAKE_CURRENT_BINARY_DIR}/g_cclosure_roccat_marshaller.h ${CMAKE_CURRENT_SOURCE_DIR}/g_roccat_marshaller
+  COMMAND "${GLIB_GENMARSHAL}" --body --prefix=g_cclosure_roccat_marshal --output=${CMAKE_CURRENT_BINARY_DIR}/g_cclosure_roccat_marshaller.c ${CMAKE_CURRENT_SOURCE_DIR}/g_roccat_marshaller
   DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/g_roccat_marshaller
+  VERBATIM
 )
 
 ADD_LIBRARY(libroccathelper STATIC

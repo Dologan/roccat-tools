@@ -14,7 +14,7 @@ ADD_DEPENDENCIES(libroccatkonextd
   konextd_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonextd
+TARGET_LINK_LIBRARIES(libroccatkonextd PRIVATE
   libroccat
   libroccatkoneplus
   libroccathelper
@@ -22,8 +22,6 @@ TARGET_LINK_LIBRARIES(libroccatkonextd
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonextd LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonextd
   PROPERTIES

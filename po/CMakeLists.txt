@@ -33,8 +33,9 @@ FOREACH(language ${TRANSLATION_LANGUAGES})
   # Build machine object
   ADD_CUSTOM_COMMAND(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${language}.mo
-    COMMAND msgfmt ${CMAKE_CURRENT_SOURCE_DIR}/${language}.po --output-file=${CMAKE_CURRENT_BINARY_DIR}/${language}.mo
+    COMMAND "${GETTEXT_MSGFMT_EXECUTABLE}" ${CMAKE_CURRENT_SOURCE_DIR}/${language}.po --output-file=${CMAKE_CURRENT_BINARY_DIR}/${language}.mo
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${language}.po
+    VERBATIM
   )
 
   ADD_CUSTOM_TARGET(gettext_mo_${language} ALL

@@ -11,7 +11,7 @@ ADD_LIBRARY(libroccatryosmkwidget SHARED
   ryos_standard_selector.c
 )
 
-TARGET_LINK_LIBRARIES(libroccatryosmkwidget
+TARGET_LINK_LIBRARIES(libroccatryosmkwidget PRIVATE
   libroccat
   libroccatwidget
   libroccatryosmk
@@ -19,8 +19,6 @@ TARGET_LINK_LIBRARIES(libroccatryosmkwidget
   ${GAMINGGEAR0_LIBRARY}
   ${GAMINGGEAR0_WIDGET_LIBRARY}
 )
-
-TARGET_LINK_LIBRARIES(libroccatryosmkwidget LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatryosmkwidget
   PROPERTIES

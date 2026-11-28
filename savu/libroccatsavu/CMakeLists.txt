@@ -20,15 +20,13 @@ ADD_DEPENDENCIES(libroccatsavu
   savu_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatsavu
+TARGET_LINK_LIBRARIES(libroccatsavu PRIVATE
   libroccat
   libroccathelper
   ${DBUS-GLIB_LIBRARIES}
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatsavu LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatsavu
   PROPERTIES

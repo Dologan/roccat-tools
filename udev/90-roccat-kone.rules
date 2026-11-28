@@ -14,5 +14,4 @@ SUBSYSTEM=="input",  ACTION=="add", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="
 # Transfer roccat event device and drivers sysfs attributes to user group roccat.
 # On kernels prior to 2.6.38 the event device is of class roccat, from
 # 2.6.38 onwards class is named after device name
-SUBSYSTEM=="roccat", ACTION=="add", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2ced", GROUP="roccat", MODE="0660", RUN +="/bin/sh -c 'ROCCAT_PATH=$(roccatkonecontrol -p); if test $? -eq 0; then chgrp roccat $ROCCAT_PATH/*; fi'"
-SUBSYSTEM=="kone", ACTION=="add", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2ced", GROUP="roccat", MODE="0660", RUN +="/bin/sh -c 'ROCCAT_PATH=$(roccatkonecontrol -p); if test $? -eq 0; then chgrp roccat $ROCCAT_PATH/*; fi'"
+SUBSYSTEM=="roccat|kone", ACTION=="add", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2ced", GROUP="roccat", MODE="0660", RUN+="/bin/sh -c 'ROCCAT_PATH=$$(roccatkonecontrol -p) && chgrp roccat \"$$ROCCAT_PATH\"/*'"

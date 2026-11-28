@@ -530,6 +530,8 @@ static gboolean timeout_cb(gpointer user_data) {
 void roccat_window_monitor_set_interval(RoccatWindowMonitor *monitor, gint interval) {
 	RoccatWindowMonitorPrivate *priv = monitor->priv;
 
+	g_clear_handle_id(&priv->timeout, g_source_remove);
+
 	if (interval <= 0) {
 		g_message(_("Did not start window monitor: Scan interval not > 0"));
 		return;
@@ -540,8 +542,6 @@ void roccat_window_monitor_set_interval(RoccatWindowMonitor *monitor, gint inter
 		return;
 	}
 
-	if (priv->timeout != 0)
-		g_source_remove(priv->timeout);
 	priv->timeout = g_timeout_add_seconds(interval, timeout_cb, monitor);
 }
 
@@ -550,11 +550,13 @@ RoccatWindowMonitor *roccat_window_monitor_new(void) {
 }
 
 static void roccat_window_monitor_init(RoccatWindowMonitor *monitor) {
-	RoccatWindowMonitorPrivate *priv = ROCCAT_WINDOW_MONITOR_GET_PRIVATE(monitor);
-	monitor->priv = priv;
 	gchar const * const message = _("Atom %s is not available on this display");
+	RoccatWindowMonitorPrivate *priv = ROCCAT_WINDOW_MONITOR_GET_PRIVATE(monitor);
+
+	monitor->priv = priv;
 	priv->display = XOpenDisplay(NULL);
-	priv->last_string = NULL;
+	if (!priv->display)
+		return;
 
 	priv->net_active_window = XInternAtom(priv->display, "_NET_ACTIVE_WINDOW", True);
 	if (priv->net_active_window == None)
@@ -592,7 +594,10 @@ static void roccat_window_monitor_init(RoccatWindowMonitor *monitor) {
 static void finalize(GObject *object) {
 	RoccatWindowMonitorPrivate *priv = ROCCAT_WINDOW_MONITOR(object)->priv;
 
-	g_source_remove(priv->timeout);
+	g_clear_handle_id(&priv->timeout, g_source_remove);
+	if (priv->display)
+		XCloseDisplay(priv->display);
+	g_free(priv->last_string);
 
 	G_OBJECT_CLASS(roccat_window_monitor_parent_class)->finalize(object);
 }

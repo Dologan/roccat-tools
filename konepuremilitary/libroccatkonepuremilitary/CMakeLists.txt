@@ -14,7 +14,7 @@ ADD_DEPENDENCIES(libroccatkonepuremilitary
   konepuremilitary_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonepuremilitary
+TARGET_LINK_LIBRARIES(libroccatkonepuremilitary PRIVATE
   libroccat
   libroccathelper
   libroccatkoneplus
@@ -24,8 +24,6 @@ TARGET_LINK_LIBRARIES(libroccatkonepuremilitary
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonepuremilitary LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonepuremilitary
   PROPERTIES

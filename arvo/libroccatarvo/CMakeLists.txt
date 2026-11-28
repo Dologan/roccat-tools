@@ -17,15 +17,13 @@ ADD_DEPENDENCIES(libroccatarvo
   arvo_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatarvo
+TARGET_LINK_LIBRARIES(libroccatarvo PRIVATE
   libroccat
   libroccathelper
   ${DBUS-GLIB_LIBRARIES}
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatarvo LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatarvo
   PROPERTIES

@@ -154,11 +154,18 @@ gboolean roccat_device_hidraw_write_0(RoccatDevice *roccat_device, guint endpoin
 }
 
 guint roccat_device_hidraw_add_event_watch(RoccatDevice *roccat_device, guint endpoint, GIOFunc callback, gpointer user_data, GError **error) {
+	gchar const *path;
 	guint event_source_id;
 	GIOChannel *channel;
 	GIOStatus status;
 
-	channel = g_io_channel_new_file(roccat_device_get_hidraw_endpoint_dev(roccat_device, endpoint), "r", error);
+	path = roccat_device_get_hidraw_endpoint_dev(roccat_device, endpoint);
+	if (!path) {
+		g_set_error(error, G_FILE_ERROR, G_FILE_ERROR_NOENT, _("No hidraw device for interface %u"), endpoint);
+		return 0;
+	}
+
+	channel = g_io_channel_new_file(path, "r", error);
 	if (!channel)
 		return 0;
 

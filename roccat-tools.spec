@@ -4,7 +4,8 @@ Release: 1
 License: GPL
 Source: https://sourceforge.net/projects/roccat/files/roccat-tools/roccat-tools-%{version}.tar.bz2
 BuildRequires: gtk2-devel >= 2.20
-BuildRequires: cmake >= 2.6.4
+BuildRequires: cmake >= 3.18
+BuildRequires: pkgconfig(gaminggear-0) >= 0.15.1
 BuildRequires: dbus-glib
 BuildRequires: dbus-glib-devel
 BuildRequires: libgudev1-devel
@@ -265,7 +266,7 @@ manipulate the Profiles and Settings of a Roccat Tyon mouse.
 %setup -q -n roccat-tools-%{version}
 %{__mkdir} build
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="%{_prefix}" -DLIBDIR="%{_libdir}" -DUDEVDIR="%{udevdir}" -DEVENTHANDLER_PLUGIN_DIR="%{eventhandlerdir}" -DWITH_LUA=%{luaversion} ..
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="%{_prefix}" -DLIBDIR="%{_libdir}" -DUDEVDIR="%{udevdir}" -DEVENTHANDLER_PLUGIN_DIR="%{eventhandlerdir}" -DGAMINGGEAR0_FX_PLUGIN_DIR="%{gfx_plugindir}" -DWITH_LUA=%{luaversion} ..
 
 %build
 cd build

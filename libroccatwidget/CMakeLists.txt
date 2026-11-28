@@ -67,7 +67,7 @@ ADD_LIBRARY(libroccatwidget SHARED
   roccat_warning_dialog.c
 )
 
-TARGET_LINK_LIBRARIES(libroccatwidget
+TARGET_LINK_LIBRARIES(libroccatwidget PRIVATE
   libroccat
   libroccathelper
   ${GAMINGGEAR0_LIBRARY}
@@ -75,8 +75,6 @@ TARGET_LINK_LIBRARIES(libroccatwidget
   ${GTK_LIBRARIES}
   ${M_LIBRARY}
 )
-
-TARGET_LINK_LIBRARIES(libroccatwidget LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatwidget
   PROPERTIES

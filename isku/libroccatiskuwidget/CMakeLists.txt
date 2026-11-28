@@ -9,7 +9,7 @@ ADD_LIBRARY(libroccatiskuwidget SHARED
   isku_thumbster_frame.c
 )
 
-TARGET_LINK_LIBRARIES(libroccatiskuwidget
+TARGET_LINK_LIBRARIES(libroccatiskuwidget PRIVATE
   libroccat
   libroccatwidget
   libroccatisku
@@ -17,8 +17,6 @@ TARGET_LINK_LIBRARIES(libroccatiskuwidget
   ${GAMINGGEAR0_LIBRARY}
   ${GAMINGGEAR0_WIDGET_LIBRARY}
 )
-
-TARGET_LINK_LIBRARIES(libroccatiskuwidget LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatiskuwidget
   PROPERTIES

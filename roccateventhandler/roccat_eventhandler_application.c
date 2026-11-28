@@ -398,6 +398,7 @@ static void finalize(GObject *object) {
 	RoccatEventhandlerApplicationPrivate *priv = ROCCAT_EVENTHANDLER_APPLICATION(object)->priv;
 	GError *local_error = NULL;
 
+	g_clear_object(&priv->window_monitor);
 	g_clear_object(&priv->dbus_server);
 
 	g_slist_free_full(priv->plugins, plugin_list_data_free);

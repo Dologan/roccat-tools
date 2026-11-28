@@ -11,7 +11,7 @@ INCLUDE_DIRECTORIES(
   ${CMAKE_SOURCE_DIR}/koneplus/libroccatkonepluswidget
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonepuremilitarywidget
+TARGET_LINK_LIBRARIES(libroccatkonepuremilitarywidget PRIVATE
   libroccatkonepuremilitary
   libroccatkoneplus
   libroccatkonepluswidget
@@ -19,8 +19,6 @@ TARGET_LINK_LIBRARIES(libroccatkonepuremilitarywidget
   ${GAMINGGEAR0_WIDGET_LIBRARY}
   ${GTK_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonepuremilitarywidget LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonepuremilitarywidget
   PROPERTIES
