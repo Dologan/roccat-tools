@@ -16,6 +16,8 @@
  */
 
 #include "kova2016_buttons_frame.h"
+#include "kova2016_button_identifier.h"
+#include "roccat_config_window.h"
 #include "kova2016_profile_buttons.h"
 #include "kova2016_button_combo_box.h"
 #include "i18n.h"
@@ -39,6 +41,7 @@ struct _Kova2016ButtonsFrameClass {
 
 struct _Kova2016ButtonsFramePrivate {
 	Kova2016ButtonsFramePrivateData *data;
+	GtkWidget *labels[KOVA2016_PHYSICAL_BUTTON_NUM];
 	Kova2016ButtonComboBox *standard_buttons[KOVA2016_PHYSICAL_BUTTON_NUM];
 	Kova2016ButtonComboBox *easyshift_buttons[KOVA2016_PHYSICAL_BUTTON_NUM];
 };
@@ -89,6 +92,31 @@ GtkWidget *kova2016_buttons_frame_new(void) {
 			NULL));
 }
 
+static void identify_buttons_cb(GtkButton *button, Kova2016ButtonsFrame *frame) {
+	GtkWidget *frame_widget = GTK_WIDGET(frame);
+	GtkWidget *toplevel = gtk_widget_get_toplevel(frame_widget);
+	RoccatDevice *device = roccat_config_window_get_device(ROCCAT_CONFIG_WINDOW(toplevel));
+	gchar const *names[KOVA2016_PHYSICAL_BUTTON_NUM];
+	gulong destroy_handler;
+	guint match;
+	guint i;
+
+	for (i = 0; i < KOVA2016_PHYSICAL_BUTTON_NUM; ++i)
+		names[i] = _N(button_list[i].name);
+
+	g_object_ref(frame);
+	destroy_handler = g_signal_connect(frame, "destroy", G_CALLBACK(gtk_widget_destroyed), &frame_widget);
+	match = kova2016_button_identifier_run(GTK_WINDOW(toplevel), device, names);
+	if (g_signal_handler_is_connected(frame, destroy_handler))
+		g_signal_handler_disconnect(frame, destroy_handler);
+
+	if (frame_widget) {
+		for (i = 0; i < KOVA2016_PHYSICAL_BUTTON_NUM; ++i)
+			kova2016_button_identifier_highlight(frame->priv->labels[i], match & (1u << i));
+	}
+	g_object_unref(frame);
+}
+
 static void kova2016_buttons_frame_init(Kova2016ButtonsFrame *frame) {
 	Kova2016ButtonsFramePrivate *priv = KOVA2016_BUTTONS_FRAME_GET_PRIVATE(frame);
 	GtkWidget *standard_frame;
@@ -96,19 +124,26 @@ static void kova2016_buttons_frame_init(Kova2016ButtonsFrame *frame) {
 	GtkWidget *easyshift_frame;
 	GtkWidget *easyshift_table;
 	GtkWidget *hbox;
+	GtkWidget *vbox;
+	GtkWidget *identify_button;
 	guint i;
 
 	frame->priv = priv;
 
 	priv->data = (Kova2016ButtonsFramePrivateData *)g_malloc(sizeof(Kova2016ButtonsFramePrivateData));
 
+	vbox = gtk_vbox_new(FALSE, 4);
 	hbox = gtk_hbox_new(FALSE, 0);
+	identify_button = gtk_button_new_with_label(_("Identify buttons…"));
+	g_signal_connect(identify_button, "clicked", G_CALLBACK(identify_buttons_cb), frame);
 	standard_frame = gtk_frame_new(_("Standard"));
 	easyshift_frame = gtk_frame_new(_("Easyshift"));
 	standard_table = gtk_table_new(KOVA2016_PHYSICAL_BUTTON_NUM, 1, FALSE);
 	easyshift_table = gtk_table_new(KOVA2016_PHYSICAL_BUTTON_NUM, 2, FALSE);
 
-	gtk_container_add(GTK_CONTAINER(frame), hbox);
+	gtk_container_add(GTK_CONTAINER(frame), vbox);
+	gtk_box_pack_start(GTK_BOX(vbox), hbox, TRUE, TRUE, 0);
+	gtk_box_pack_start(GTK_BOX(vbox), identify_button, FALSE, FALSE, 0);
 	gtk_container_add(GTK_CONTAINER(standard_frame), standard_table);
 	gtk_container_add(GTK_CONTAINER(easyshift_frame), easyshift_table);
 
@@ -116,9 +151,13 @@ static void kova2016_buttons_frame_init(Kova2016ButtonsFrame *frame) {
 	gtk_box_pack_start(GTK_BOX(hbox), easyshift_frame, TRUE, TRUE, 0);
 
 	for (i = 0; i < KOVA2016_PHYSICAL_BUTTON_NUM; ++i) {
+		GtkWidget *label_box = gtk_event_box_new();
+
 		priv->standard_buttons[i] = KOVA2016_BUTTON_COMBO_BOX(kova2016_button_combo_box_new(button_list[i].standard_mask));
 		kova2016_button_combo_box_set_data_pointer(priv->standard_buttons[i], &priv->data->standard_datas[i]);
-		gtk_table_attach(GTK_TABLE(standard_table), gtk_label_new(_N(button_list[i].name)), 0, 1, i, i + 1, GTK_EXPAND, GTK_EXPAND, 0, 0);
+		priv->labels[i] = gtk_label_new(_N(button_list[i].name));
+		gtk_container_add(GTK_CONTAINER(label_box), priv->labels[i]);
+		gtk_table_attach(GTK_TABLE(standard_table), label_box, 0, 1, i, i + 1, GTK_EXPAND | GTK_FILL, GTK_EXPAND | GTK_FILL, 0, 0);
 		gtk_table_attach(GTK_TABLE(standard_table), GTK_WIDGET(priv->standard_buttons[i]), 1, 2, i, i + 1, GTK_EXPAND | GTK_FILL, GTK_EXPAND, 0, 0);
 
 		priv->easyshift_buttons[i] = KOVA2016_BUTTON_COMBO_BOX(kova2016_button_combo_box_new(button_list[i].easyshift_mask));
