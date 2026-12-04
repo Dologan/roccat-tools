@@ -19,15 +19,13 @@ ADD_DEPENDENCIES(libroccatkovaplus
   kovaplus_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatkovaplus
+TARGET_LINK_LIBRARIES(libroccatkovaplus PRIVATE
   libroccat
   libroccathelper
   ${DBUS-GLIB_LIBRARIES}
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkovaplus LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkovaplus
   PROPERTIES

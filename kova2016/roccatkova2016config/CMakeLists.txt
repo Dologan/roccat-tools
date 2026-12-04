@@ -1,5 +1,6 @@
 ADD_EXECUTABLE(roccatkova2016config
   kova2016_button_combo_box.c
+  kova2016_button_identifier.c
   kova2016_buttons_frame.c
   kova2016_color_frame.c
   kova2016_configuration_dialog.c

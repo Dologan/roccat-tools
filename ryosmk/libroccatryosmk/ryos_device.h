@@ -24,7 +24,7 @@ G_BEGIN_DECLS
 
 enum {
 	RYOS_WRITE_CHECK_WAIT_LIGHT_CONTROL = 10,
-} RyosWriteCheckWait;
+};
 
 /*
  * write selection: (before profile specific read)

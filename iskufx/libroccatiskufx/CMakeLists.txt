@@ -16,7 +16,7 @@ ADD_DEPENDENCIES(libroccatiskufx
   iskufx_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatiskufx
+TARGET_LINK_LIBRARIES(libroccatiskufx PRIVATE
   libroccatisku
   libroccat
   libroccathelper
@@ -24,8 +24,6 @@ TARGET_LINK_LIBRARIES(libroccatiskufx
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatiskufx LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatiskufx
   PROPERTIES

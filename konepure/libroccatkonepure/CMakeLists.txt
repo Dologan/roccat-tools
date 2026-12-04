@@ -15,7 +15,7 @@ ADD_DEPENDENCIES(libroccatkonepure
   konepure_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonepure
+TARGET_LINK_LIBRARIES(libroccatkonepure PRIVATE
   libroccat
   libroccatkoneplus
   libroccatkonextd
@@ -24,8 +24,6 @@ TARGET_LINK_LIBRARIES(libroccatkonepure
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonepure LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonepure
   PROPERTIES

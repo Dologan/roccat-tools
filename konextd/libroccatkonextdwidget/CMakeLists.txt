@@ -3,14 +3,12 @@ ADD_LIBRARY(libroccatkonextdwidget SHARED
   konextd_cpi_selector.c
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonextdwidget
+TARGET_LINK_LIBRARIES(libroccatkonextdwidget PRIVATE
   libroccatkoneplus
   libroccatkonextd
   libroccatwidget
   ${GTK_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonextdwidget LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonextdwidget
   PROPERTIES

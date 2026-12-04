@@ -31,15 +31,13 @@ ADD_DEPENDENCIES(libroccatskeltr
   skeltr_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatskeltr
+TARGET_LINK_LIBRARIES(libroccatskeltr PRIVATE
   libroccat
   libroccathelper
   ${DBUS-GLIB_LIBRARIES}
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatskeltr LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatskeltr
   PROPERTIES

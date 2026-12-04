@@ -10,7 +10,7 @@ ADD_LIBRARY(libroccatkonepluswidget SHARED
   koneplus_tcu_dcu_dialog.c
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonepluswidget
+TARGET_LINK_LIBRARIES(libroccatkonepluswidget PRIVATE
   libroccat
   libroccatwidget
   libroccatkoneplus
@@ -18,8 +18,6 @@ TARGET_LINK_LIBRARIES(libroccatkonepluswidget
   ${GAMINGGEAR0_LIBRARY}
   ${GAMINGGEAR0_WIDGET_LIBRARY}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonepluswidget LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonepluswidget
   PROPERTIES

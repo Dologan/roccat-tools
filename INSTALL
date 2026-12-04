@@ -1,63 +1,60 @@
-* First make sure the dependencies are met
+* Debian 13 build dependencies
 
-  * If you have an old Kone (ROC-11-500, ROC-11-501) you, in certain cases, may
-    additionally need my kmod-roccat package. If not done already, download it
-	from here
-    
-    http://sourceforge.net/projects/roccat/
-    
-    and install it according to the contained instructions.
+  $ sudo apt install build-essential cmake pkgconf curl gettext \
+      libgtk2.0-dev libdbus-glib-1-dev libgudev-1.0-dev libx11-dev \
+      liblua5.4-dev libcanberra-dev libnotify-dev libsqlite3-dev
 
-  * You need libgaminggear to be installed before continuing with roccat-tools.
-    Download it here
-	
-	http://sourceforge.net/projects/libgaminggear/
-	
-	and install it according to the contained instructions.
+  Debian 13 does not package libgaminggear. Build version 0.15.1 from source
+  with Debian's CMake 3.31. Run the following from a directory where you can
+  unpack the source archive.
 
-  * You will need some development tools and header packages. For ease of use,
-    there are some install_deps_* scripts for various distributions in the scripts
-    folder of this package, which you can execute or take as a guideline.
+  $ curl -fLO https://deb.debian.org/debian/pool/main/libg/libgaminggear/libgaminggear_0.15.1.orig.tar.bz2
+  $ echo 'ffbd59c62e3107b09ec99f1e5147529c61931987abc7f86a140449b46388c549  libgaminggear_0.15.1.orig.tar.bz2' | sha256sum -c -
+  $ tar -xjf libgaminggear_0.15.1.orig.tar.bz2
+  $ cmake -S libgaminggear-0.15.1 -B libgaminggear-build \
+      -DCMAKE_INSTALL_PREFIX=/usr/local \
+      -DINSTALL_LIBDIR=/usr/local/lib \
+      -DINSTALL_PKGCONFIGDIR=/usr/local/lib/pkgconfig \
+      -DINSTALL_CMAKE_MODULESDIR=/usr/local/share/cmake/Modules \
+      -DWITH_UINPUT=ON \
+      -DCMAKE_C_FLAGS="$(pkg-config --cflags gtk+-2.0)"
+  $ cmake --build libgaminggear-build --parallel
+  $ sudo cmake --install libgaminggear-build
+  $ sudo ldconfig
 
-  * The Lua programming language is mandatory also, but it's your task to deside
-    which version to use and to install the needed development packages. Supported
-    are versions 5.1 and up. The package names differ wildly between distributions,
-    hence the extra work.
-    
-* Compilation and Installation
+  The GTK 2 compiler flags include HarfBuzz headers required by Debian 13's
+  Pango. They compensate for libgaminggear's older GTK discovery code.
+  The uinput backend uses /dev/uinput for software-generated input such as
+  macro playback. Your desktop user needs write access to that node for
+  this feature.
 
-  In any shell type the following:
+* Build and install Roccat Tools
 
-  $ tar -xjf roccat-tools-X.X.X.tar.bz2
-  $ cd roccat-tools-X.X.X
-  $ mkdir build
-  $ cd build
-  $ cmake -DCMAKE_INSTALL_PREFIX="/usr" -DWITH_LUA=5.3 ..
-  $ make
-  $ sudo make install
+  Run the following from the root of this repository.
 
-  * Replace the Lua version with your actual.
-  
-  * It is strongly recommended to install everything in /usr instead of the default
-    directory /usr/local.
+  $ cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr
+  $ cmake --build build --parallel
+  $ sudo cmake --install build
 
-  * Optional cmake entries you can set with -D:
+  CMake requires GTK 2, D-Bus GLib, libgudev, X11, Gettext, pkg-config and
+  libgaminggear 0.15.1 or later. Set PKG_CONFIG_PATH if gaminggear-0.pc is
+  installed in a directory your pkg-config does not search.
 
-    * LIBDIR                    If cmake doesn't find the right install directory
-      for libraries, you can set it manually. For rpm based 64bit systems that's
-      normally $PREFIX/lib64, but dpkg based systems use something like
-      $PREFIX/lib/x86_64-linux-gnu/
+  * LIBDIR overrides the library destination. With /usr as the prefix on
+    Debian amd64, the default is /usr/lib/x86_64-linux-gnu.
 
-    * UDEVDIR                   If cmake doesn't find the right install directory
-      for udev rules, you can set it manually. Normally it's /lib/udev/rules.d
-      but Fedora 17 started to merge /lib into /usr/lib completely.
+  * UDEVDIR overrides the udev rules destination. Debian 13 uses
+    /usr/lib/udev/rules.d.
 
-    * DEVICES                   If omitted, tools for all devices are compiled and
-      installed. You can give a semicolon separated list with as many supported
-      devices as you want e.g. -DDEVICES="isku;koneplus".
+  * DEVICES defaults to all supported devices. For a smaller build, use a
+    semicolon-separated list such as -DDEVICES="isku;koneplus".
 
-    * EVENTHANDLER_PLUGIN_DIR   Set this if you want to manually change the install
-      directory for eventhandler plugins. Default is the same as LIBDIR.
+  * WITH_LUA selects an exact Lua version, for example -DWITH_LUA=5.4.
+    CMake detects Lua automatically for Ryos MK, Ryos MK FX and Ryos TKL.
+    Builds without those devices can omit the Lua development package.
+
+  * EVENTHANDLER_PLUGIN_DIR defaults to the roccat subdirectory of LIBDIR.
+    GAMINGGEAR0_FX_PLUGIN_DIR defaults to the path in gaminggear-0.pc.
 
 * Last steps
 
@@ -101,16 +98,21 @@
   * To use the device features as normal user you have to add yourself and all
     other users to group roccat.
 
-    $ sudo usermod -a -G roccat $USER
+      $ sudo usermod -a -G roccat "$USER"
 
   * Do a logout/login to apply your new group ownership and replug your device
     and everything should work as expected.
 
-* Using the software under GNOME
+* Desktop and kernel support
 
-  * The GUIs can be found in the menu System/Settings.
-  
-  * The eventhandler is autostarted via a .desktop file in /etc/xdg/autostart.
+  * The GTK 2 configuration tools need X11 or XWayland. Automatic profile
+    switching reads active windows through X11 and cannot see native Wayland
+    windows.
+
+  * Desktop sessions start the event handler through /etc/xdg/autostart.
+
+  * The original Kone (ROC-11-500 and ROC-11-501) needs the kernel's
+    hid-roccat-kone driver for configuration and special events.
 	
 * Building an rpm
 

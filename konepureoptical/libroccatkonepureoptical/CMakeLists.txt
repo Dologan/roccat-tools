@@ -13,7 +13,7 @@ ADD_DEPENDENCIES(libroccatkonepureoptical
   konepureoptical_dbus_bindings
 )
 
-TARGET_LINK_LIBRARIES(libroccatkonepureoptical
+TARGET_LINK_LIBRARIES(libroccatkonepureoptical PRIVATE
   libroccat
   libroccathelper
   libroccatkoneplus
@@ -23,8 +23,6 @@ TARGET_LINK_LIBRARIES(libroccatkonepureoptical
   ${GAMINGGEAR0_LIBRARY}
   ${GLIB2_LIBRARIES}
 )
-
-TARGET_LINK_LIBRARIES(libroccatkonepureoptical LINK_INTERFACE_LIBRARIES)
 
 SET_TARGET_PROPERTIES(libroccatkonepureoptical
   PROPERTIES
